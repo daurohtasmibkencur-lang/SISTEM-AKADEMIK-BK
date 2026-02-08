@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sistem Administrasi HQ Dauroh Tasmi' BK</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<link rel="stylesheet"
+ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/moment-hijri/2.1.2/moment-hijri.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/moment-hijri@2.1.2/moment-hijri.min.js"></script>
+
+
+
+
+<style>
+body{margin:0;font-family:Segoe UI;background:#f2f5f4}
+
+/* ===== HEADER ===== */
+header{
+ background:linear-gradient(to right, #1b5e20,#1b5e20,#4caf50,#a8e6cf );
+ color:white;
+ display:flex;
+ align-items:center;
+ height: 110px;
+ 
+}
+header img{
+  margin-right: 5px;
+  margin-left: 8px;
+  width:100px
+}
+.text{
+  display: flex;
+  flex-direction: column;
+  line-height: 0px;
+  padding-bottom: 0px;
+  padding-left: 7px;
+}
+.section p{
+  text-indent: 30px;
+}
+/* ===== NAV ===== */
+nav{
+ background:#295443;
+ color:white;
+ display:flex;
+ gap:20px;
+ padding:10px 20px
+}
+nav a{cursor:pointer;color:white;text-decoration:none}
+
+/* ===== SECTION ===== */
+.section{display:none;padding:25px}
+.active{display:block}
+
+/* ===== CARD ===== */
+.grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:15px
+}
+.card{
+ background:white;border-radius:10px;
+ box-shadow:0 2px 5px #0002;
+ overflow:hidden;cursor:pointer
+}
+.card img{width:100%;height:140px;object-fit:cover}
+.card div{padding:10px}
+
+/* ===== FORM ===== */
+input,select,button,textarea{
+ padding:6px;margin:4px
+}
+button{
+ background:#1e3a2f;color:white;border:none;border-radius:4px
+}
+
+table{
+ width:100%;border-collapse:collapse;background:white;margin-top:10px
+}
+th,td{
+ border:1px solid #ccc;padding:6px;text-align:center
+}
+th{background:#1e3a2f;color:white}
+
+.kotak{
+ background:white;padding:10px;border-radius:8px;margin:10px 0
+}
+
+
+/*======SOSMED======*/
+#kontak h2{
+  text-align: center;
+  padding-top: 90px;
+}
+/* KONTAINER TENGAH */
+.social-icons {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center;
+  min-height: 30vh;
+  gap: 40px;
+  margin-top: 60px;
+  width: 100%;
+}
+
+/* BESARIN IKON */
+.social-icons i {
+  font-size: 70px; /* JELAS BESAR */
+  transition: transform 0.3s ease;
+}
+
+/* WARNA ASLI PLATFORM */
+.social-icons .fb i { color: #1877F2; }
+.social-icons .yt i { color: #FF0000; }
+.social-icons .wa i { color: #25D366; }
+.social-icons .tt i { color: #000000; }
+
+/* INSTAGRAM GRADIENT */
+.social-icons .ig i {
+  background: radial-gradient(circle at 30% 107%,
+    #fdf497 0%, #fdf497 5%,
+    #fd5949 45%,
+    #d6249f 60%,
+    #285AEB 90%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* HOVER */
+.social-icons a:hover i {
+  transform: scale(1.35);
+}
+
+/* ===== HOVER ARTIKEL ===== */
+.card{
+ transition:all .3s ease;
+}
+.card:hover{
+ transform:translateY(-8px) scale(1.03);
+ box-shadow:0 10px 20px #0003;
+}
+.card img{
+ transition:transform .4s;
+}
+.card:hover img{
+ transform:scale(1.1);
+}
+.btnHapus{
+ background:#c0392b;
+ color:white;
+ padding:5px 8px;
+ border:none;
+ border-radius:4px;
+ cursor:pointer;
+}
+.btnHapus:hover{
+ background:#e74c3c;
+}
+.btnRiwayat{
+ background:#2980b9;
+ color:white;
+ padding:5px 10px;
+ border:none;
+ border-radius:4px;
+ cursor:pointer;
+}
+
+.btnRiwayat:hover{
+ background:#3498db;
+}
+/* ===== POPUP MODERN ESTETIK ===== */
+.popup-bg {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.55);
+  backdrop-filter: blur(6px);
+  z-index:9999;
+  align-items:center;
+  justify-content:center;
+  animation: fadeBg .3s;
+}
+
+.popup-box {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(15px);
+  border:1px solid rgba(255,255,255,0.3);
+  width:90%;
+  max-width:450px;
+  padding:20px 25px;
+  border-radius:18px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.4);
+  color:rgb(14, 75, 4);
+  animation: zoomIn .25s ease;
+}
+.popup-box h3{
+  text-align: center;
+  font-size: 30px;
+  color: white;
+}
+
+/* FORM POPUP */
+.popup-box h3 {
+  padding: 8px 0;
+  z-index: 10;
+  border-bottom: 1px solid #ddd;
+  position: relative;
+}
+
+
+
+/* INPUT BOX MODERN */
+.popup-box input,
+.popup-box textarea,
+.popup-box select {
+  width: 100%;
+  padding: 10px 12px;   /* bikin tinggi enak dilihat */
+  border-radius: 8px;
+  border: 1px solid #bbb;
+  font-size: 14px;
+  background: #f9f9f9;
+  box-sizing: border-box;
+  transition: 0.2s;
+}
+
+/* Saat diklik */
+.popup-box input:focus,
+.popup-box textarea:focus,
+.popup-box select:focus {
+  border-color: #4caf50;
+  background: white;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(76,175,80,0.2);
+}
+
+/* BUTTON */
+.popup-box button{
+  padding:10px;
+  border:none;
+  border-radius:8px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.popup-box .btn-save{
+  background:#1b5e20;
+  color:white;
+  width:100%;
+}
+
+.popup-box .btn-cancel{
+  background:#c0392b;
+  color:white;
+  width:100%;
+  margin-top:5px;
+}
+
+/* ANIMASI */
+@keyframes zoomIn{
+  from{transform:scale(.8);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+@keyframes fadeBg{
+  from{opacity:0}
+  to{opacity:1}
+}
+.form-group {
+  margin-bottom: 8px;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: hsl(0, 0%, 100%);
+  display:block;
+  margin-bottom: 2px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 8px;
+  border-radius: 7px;
+  border: none;
+  outline: none;
+}
+.popup-box {
+  width: 650px;          /* lebar popup */
+  height: 500px;     /* tinggi popup */
+  overflow-y: auto;   /* scroll atas bawah */
+  overflow-x: hidden; /* MATIKAN scroll kiri kanan */
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+
+.popup-box::-webkit-scrollbar {
+  width: 0px;
+}
+
+.popup-box::-webkit-scrollbar-thumb {
+  background: #000000;
+  border-radius: 10px;
+}
+.hijri-picker{
+  position:absolute;
+  background:#fff;
+  border:1px solid #ccc;
+  padding:10px;
+  border-radius:6px;
+  width:260px;
+  box-shadow:0 4px 10px rgba(0,0,0,.15);
+  z-index:999;
+}
+
+.hijri-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:6px;
+  font-weight:bold;
+}
+
+.hijri-grid{
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:4px;
+}
+
+.hijri-day{
+  text-align:center;
+  padding:6px;
+  cursor:pointer;
+  border-radius:4px;
+}
+
+.hijri-day:hover{
+  background:#0d6efd;
+  color:#fff;
+}
+.keu-sub{display:none}
+.keu-sub.active{display:block}
+.subnav button{margin:3px}
+
+.popup-ik{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.4);
+  display: none;          /* ⬅️ CUMA INI */
+
+  align-items: center;
+  justify-content: center;
+
+  z-index: 999;
+}
+
+
+
+</style>
+</head>
+
+<body>
+
+ <div id="popupKeu" class="popup-bg">
+ <div class="popup-box">
+  <h3 id="judulKeu">💰 INPUT DATA KEUANGAN</h3>
+
+  <div class="form-group">
+    <label>Tanggal Transaksi</label>
+    <input type="date" id="tanggal">
+  </div>
+
+  <div class="form-group">
+    <label>Pemasukan (Rp)</label>
+    <input id="masuk">
+  </div>
+
+  <div class="form-group">
+    <label>Pengeluaran (Rp)</label>
+    <input id="keluar">
+  </div>
+
+  <div class="form-group">
+    <label>Keterangan</label>
+    <input id="ket">
+  </div>
+
+  <button class="btn-save" onclick="simpanKeu()"> Simpan</button>
+  <button class="btn-cancel" onclick="tutupPopupKeu()"> Batal</button>
+ </div>
+</div>
+
+
+  <div id="popupTahfidz" class="popup-bg">
+ <div class="popup-box">
+  <h3>INPUT SETORAN TAHFIDZ</h3>
+
+  <div class="form-group">
+    <label>Pilih Santri</label>
+    <select id="pilihSantri"></select>
+  </div>
+
+  <div class="form-group">
+    <label>Kelas</label>
+    <input id="kelas">
+  </div>
+
+  <div class="form-group">
+  <label>Tanggal Setoran (Hijriyah)</label>
+  <input type="text" id="tglHijriInput" readonly placeholder="Pilih tanggal">
+  <input type="date" id="tgl" hidden>
+</div>
+
+<div id="hijriPicker" class="hijri-picker" style="display:none"></div>
+
+  <div class="form-group">
+    <label>Murojaah</label>
+    <input type="number" id="murojaah">
+  </div>
+
+  <div class="form-group">
+    <label>Jumlah Setoran</label>
+    <input type="number" id="setoran">
+  </div>
+
+  <button class="btn-save" onclick="simpanTahfidz()">Simpan</button>
+  <button class="btn-cancel" onclick="tutupPopupTahfidz()">Batal</button>
+ </div>
+</div>
+
+<div id="popupIK" class="popup-ik">
+  <div class="popup-box">
+    <h3 id="judulIK">Input</h3>
+
+    <label>Tanggal</label>
+    <input type="date" id="ik_tgl">
+
+    <label>Masuk</label>
+    <input type="number" id="ik_masuk" value="0">
+
+    <label>Keluar</label>
+    <input type="number" id="ik_keluar" value="0">
+
+    <label>Keterangan</label>
+    <input type="text" id="ik_ket">
+
+    <div class="popup-aksi">
+      <button onclick="simpanIK()">Simpan</button>
+      <button onclick="tutupIK()">Batal</button>
+    </div>
+  </div>
+</div>
+
+<div id="popupPembayaran" class="popup-ik">
+  <div class="popup-box">
+    <h3>Tambah Pembayaran</h3>
+
+    <div class="form-group">
+      <label>Nama Pembayaran</label>
+      <input type="text" id="namaPembayaran">
+    </div>
+
+    <button class="btn-save" onclick="simpanPembayaran()">Simpan</button>
+    <button class="btn-cancel" onclick="tutupPopupPembayaran()">Batal</button>
+  </div>
+</div>
+
+<div id="popupRiwayat" class="popup-ik">
+  <div class="popup-box">
+    <h3 id="judulRiwayat">Riwayat Pembayaran</h3>
+
+    <table>
+      <thead>
+        <tr>
+          <th>No</th>
+          <th>Nama Santri</th>
+          <th>Nominal</th>
+          <th>Keterangan</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody id="tabelRiwayat"></tbody>
+    </table>
+
+    <button class="btn-cancel" onclick="tutupRiwayat()">Tutup</button>
+  </div>
+</div>
+<div id="popupRiwayatPembayaran" class="popup-ik">
+  <div class="popup-box">
+    <h3 id="judulRiwayatPembayaran">Riwayat Pembayaran</h3>
+
+    <table>
+      <thead>
+        <tr>
+          <th>No</th>
+          <th>Santri</th>
+          <th>Nominal</th>
+          <th>Keterangan</th>
+        </tr>
+      </thead>
+      <tbody id="tabelRiwayatPembayaran"></tbody>
+    </table>
+
+    <button class="btn-cancel" onclick="tutupRiwayatPembayaran()">Tutup</button>
+  </div>
+</div>
+
+
+  <!-- POPUP INPUT SANTRI -->
+<div id="popupSantri" class="popup-bg">
+ <div class="popup-box">
+  <h3 class="up"> INPUT DATA SANTRI</h3>
+
+  <div class="form-group">
+    <label>NIS</label>
+    <input id="nis">
+  </div>
+
+  <div class="form-group">
+    <label>NIK</label>
+    <input id="nik">
+  </div>
+
+  <div class="form-group">
+    <label>No KK</label>
+    <input id="kk">
+  </div>
+
+  <div class="form-group">
+    <label>Nama Lengkap</label>
+    <input id="nama">
+  </div>
+
+  <div class="form-group">
+    <label>Tempat, Tanggal Lahir</label>
+    <input id="ttl">
+  </div>
+
+  <div class="form-group">
+    <label>Alamat</label>
+    <input id="alamat">
+  </div>
+
+  <div class="form-group">
+    <label>Nama Ayah</label>
+    <input id="ayah">
+  </div>
+
+  <div class="form-group">
+    <label>Nama Ibu</label>
+    <input id="ibu">
+  </div>
+
+  <div class="form-group">
+    <label>HP Wali</label>
+    <input id="hp">
+  </div>
+
+  <div class="form-group">
+    <label>Riwayat Penyakit</label>
+    <input id="penyakit">
+  </div>
+
+  <button class="btn-save" onclick="simpanSantri()"> Simpan</button>
+  <button class="btn-cancel" onclick="tutupPopupSantri()"> Batal</button>
+</div>
+
+</div>
+
+<div id="popupRiwayatTahfidz" class="popup-ik">
+  <div class="popup-box">
+    <h3 id="judulRiwayatTahfidz">Riwayat Tahfidz</h3>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Minggu</th>
+          <th>Surah</th>
+          <th>Ayat</th>
+          <th>Nilai</th>
+        </tr>
+      </thead>
+      <tbody id="tabelRiwayatTahfidz"></tbody>
+    </table>
+
+    <button class="btn-cancel" onclick="tutupRiwayatTahfidz()">Tutup</button>
+  </div>
+</div>
+
+
+
+<!-- ================= HEADER ================= -->
+<header>
+<img src="img\11.png"> 
+<div class="text">
+<h2>PONDOK PESANTREN HAMALATUL QUR'AN</h2>
+<h2>ASRAMA DAUROH TASMI' BANDUNG KENCUR</h2>
+</div>
+</header>
+
+<!-- ================= NAV ================= -->
+<nav>
+<a onclick="show('home')">Home</a>
+<a onclick="show('db')">Database</a>
+<a onclick="show('profil')">Selayang Pandang</a>
+<a onclick="show('kontak')">Kontak</a>
+<a onclick="show('tahfidz')">Laporan Tahfidz</a>
+<a onclick="show('keu')">Laporan Keuangan</a>
+</nav>
+
+<!-- ================= HOME ================= -->
+<div id="home" class="section active">
+<h2>Artikel Pesantren</h2>
+<div class="grid" id="artikelGrid"></div>
+</div>
+
+<!-- ================= DATABASE ================= -->
+<div id="db" class="section">
+<h2>Database Santri</h2>
+
+<button onclick="exportDatabase()">Export</button>
+
+
+<button onclick="bukaPopupSantri()">➕ Tambah Santri</button>
+
+
+<table id="tabelSantri"></table>
+</div>
+
+<!-- ================= PROFIL ================= -->
+<div id="profil" class="section">
+    <h2>Selayang Pandang HQ</h2>
+<p>Pondok Pesantren Hamalatul Qur’an Jogoroto Jombang didirikan pada tahun 2011 di Dusun Sumberbendo, Desa Jogoroto, Kabupaten Jombang, Jawa Timur, oleh KH. Ainul Yaqin, SQ. Pesantren ini lahir dari niat mulia sang pendiri untuk membantu anak-anak berpotensi menghafal Al-Qur’an, terutama dari kalangan dhuafa, dengan pembiayaan yang bebas biaya selama belajar</p>
+<p>Sejarah berdirinya pesantren ini tidak lepas dari dukungan dan doa para sesepuh ulama di Jombang dan sekitarnya, termasuk tokoh-tokoh seperti KH. Husen Ilyas dari Mojokerto dan para pengasuh dari Tebuireng, yang turut mendorong lahirnya lembaga tahfidz tersebut.</p>
+<p>Visi pendidikan Hamalatul Qur’an adalah “Membantu santri dhuafa menjadi insan kamil hamilil Qur’an lafdhon wa ma’nan wa ‘amalan,” yakni manusia yang tidak hanya hafal Al-Qur’an secara lisan tetapi juga memahami makna, bacaan yang fasih, dan mengamalkan kandungannya dalam kehidupan sehari-hari.</p>
+<p>Pada awalnya, dinamika kegiatan di pesantren hanya berfokus pada pengajian dan hafalan Al-Qur’an secara sederhana tanpa struktur program yang kuat. Namun seiring waktu, dengan pengalaman dan metode yang dikembangkan KH. Ainul Yaqin, pesantren mulai menetapkan kurikulum tahfidz yang lebih sistematis.</p>
+<p>Salah satu program utama di Pondok Pesantren Hamalatul Qur’an adalah tahfidz cepat, yaitu metode pembiasaan (habituasi) yang dirancang sehingga santri dapat menyelesaikan hafalan 30 juz Al-Qur’an dalam waktu kurang dari satu tahun — bahkan banyak yang menyelesaikan dalam waktu sekitar 4–6 bulan.</p>
+<p>Selain tahfidz cepat, pesantren ini memiliki program unggulan lain seperti Bahasa Inggris, Bahasa Arab, Dauroh Takhtim, Dauroh Tasmi’, pendidikan formal pesantren salaf, dan Kampung Qur’an yang semuanya dirancang untuk memperkaya kemampuan santri baik dalam aspek keagamaan maupun keterampilan bahasa.</p>
+<p>Beberapa kegiatan harian yang menjadi rutinitas pesantren meliputi pembinaan fashohah untuk memperbaiki bacaan Qur’an, sholat tahajud dan dhuha berjamaah dengan target bacaan, muroqqobah 5 juz, serta dzikrul Qur’an pada waktu-waktu tertentu. Ini semua bertujuan membangun disiplin spiritual dan kecintaan santri terhadap Al-Qur’an.</p>
+<p>Pesantren ini juga menyediakan program lanjutan seperti Wadil Qur’an, yang membekali santri dengan pendalaman kitab-kitab salaf dan kemampuan berbahasa Arab setelah mereka menyelesaikan hafalan 30 juz, serta pesantren salaf yang menyediakan pendidikan formal setara SMP dan SMA dengan penekanan pada kulliyatul huffadh wal mu’allimin.</p>
+<p>Keberhasilan program tahfidz ini terbukti dari prestasi banyak santri yang berhasil menyelesaikan hafalan dalam waktu relatif singkat. Bahkan, pada acara-acara wisuda tahfidz, peserta yang diwisuda mencapai puluhan hingga ratusan orang, dan pernah dihadiri tokoh nasional seperti Wakil Presiden dan Gubernur Jawa Timur sebagai bentuk apresiasi terhadap prestasi pendidikan tahfidz di pesantren tersebut*.</p>
+<p>Selain pendidikan utama, Pondok Pesantren Hamalatul Qur’an juga mengembangkan kegiatan lain seperti Wisata Tahfidh, yang dirancang untuk pelajar dan masyarakat umum dalam suasana liburan untuk belajar tahfidz, tahsin, serta pembiasaan ibadah dan karakter melalui kegiatan positif dan menarik di lingkungan asrama.</p>
+    <h2>Dauroh Tasmi' BK</h2>
+<p>Program unggulan Dauroh Tasmi’ Bandung Kencur merupakan salah satu bentuk penguatan tahfidz Al-Qur’an yang diselenggarakan oleh Pondok Pesantren Hamalatul Qur’an Jogoroto Jombang sebagai program karantina khusus bagi para santri penghafal Al-Qur’an. Program ini dirancang untuk santri yang telah menyelesaikan atau mendekati target hafalan 30 juz, dengan fokus utama pada tasmi’ (memperdengarkan hafalan) secara menyeluruh, berurutan, dan berulang. Melalui sistem karantina di asrama Bandung Kencur, santri ditempatkan dalam lingkungan yang kondusif, terkontrol, dan minim distraksi agar dapat berkonsentrasi penuh pada penyempurnaan hafalan Al-Qur’an.</p>
+<p>Dalam pelaksanaannya, Dauroh Tasmi’ Bandung Kencur menerapkan jadwal harian yang sangat disiplin dan terstruktur. Kegiatan dimulai sejak dini hari dengan qiyamul lail, dilanjutkan dengan setoran tasmi’ per juz kepada musyrif atau pembimbing. Setiap santri diwajibkan mengikuti tahapan tasmi’ bertingkat, mulai dari tasmi’ 5 juz, 10 juz, 15 juz, hingga tasmi’ 30 juz secara penuh dalam satu atau beberapa majelis. Selain itu, santri juga mengikuti sesi muroja’ah intensif, tahsin bacaan, serta evaluasi kesalahan makhraj, tajwid, dan kelancaran hafalan. Sistem ini bertujuan memastikan bahwa hafalan tidak hanya banyak secara kuantitas, tetapi juga kuat, fasih, dan mutqin.</p>
+<p>Keunggulan utama Program Dauroh Tasmi’ Bandung Kencur terletak pada pendekatan intensif dan pembiasaan mental santri dalam memperdengarkan hafalan Al-Qur’an di hadapan guru dan jamaah. Santri dilatih memiliki kesiapan mental, kepercayaan diri, serta tanggung jawab terhadap hafalan yang telah diperoleh. Program ini menjadi tahapan penting sebelum santri mengikuti wisuda tahfidz atau tasmi’ akbar, sehingga lulusan Dauroh Tasmi’ diharapkan benar-benar layak menyandang predikat Hamilil Qur’an yang tidak hanya hafal, tetapi juga mampu menjaga dan mempertanggungjawabkan hafalannya sepanjang hayat.</p>
+</div>
+
+<!-- ================= KONTAK ================= -->
+<div id="kontak" class="section">
+<h2>Follow Us!</h2>
+
+<div class="social-icons">
+  <a href=" ://www.facebook.com/me/" target="_blank" class="fb">
+    <i class="fab fa-facebook-f"></i>
+  </a>
+
+  <a href="https://www.instagram.com/hq_daurohtasmi/" target="_blank" class="ig">
+    <i class="fab fa-instagram"></i>
+  </a>
+
+  <a href="http://www.youtube.com/@DaurohTasmiB.Kencur" target="_blank" class="yt">
+    <i class="fab fa-youtube"></i>
+  </a>
+
+  <a href="https://www.tiktok.com/@daurohtasmibkencu?is_from_webapp=1&sender_device=pc" target="_blank" class="tt">
+    <i class="fab fa-tiktok"></i>
+  </a>
+  <a href="https://wa.me/6287750305418" target="_blank" class="wa">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+</div>
+
+</div>
+
+<!-- ================= TAHFIDZ ================= -->
+<div id="tahfidz" class="section">
+<h2>Laporan Tahfidz</h2>
+
+<button onclick="bukaPopupTahfidz()">➕ Input Setoran</button>
+<button onclick="exportTahfidzBulanan()">Export</button>
+
+
+
+<table id="tabelTahfidz"></table>
+</div>
+
+<!-- ================= KEUANGAN ================= -->
+<div id="keu" class="section">
+  
+
+  <!-- SUB MENU BARU -->
+  <div class="subnav">
+    <button onclick="showKeu('infaq')">Infaq</button>
+    <button onclick="showKeu('kas')">Kas</button>
+    <button onclick="showKeu('lain')">Lain-lain</button>
+    <button onclick="showKeu('laporan')">Laporan Utama</button>
+  </div>
+
+  <!-- INFAQ -->
+  <div id="keu-infaq" class="keu-sub"></div>
+
+  <!-- KAS -->
+  <div id="keu-kas" class="keu-sub"></div>
+
+  <!-- LAIN-LAIN -->
+ <div id="keu-lain" class="keu-sub">
+  <button onclick="bukaPopupPembayaran()">➕ Tambah Pembayaran</button>
+  
+  <table>
+    <thead>
+      <tr>
+        <th>No</th>
+        <th>Nama Pembayaran</th>
+        <th>Riwayat</th>
+        <th>Hapus</th>
+      </tr>
+    </thead>
+    <tbody id="listPembayaran"></tbody>
+  </table>
+</div>
+
+
+  <!-- ⬇️ PINDAHKAN ISI LAMA KE SINI -->
+  <div id="keu-laporan" class="keu-sub active">
+    <!-- SEMUA KODE LAPORAN KEUANGAN LAMA KAMU TARUH DI SINI -->
+     <h2>Laporan Keuangan</h2>
+
+
+<button onclick="exportKeuangan()">Export</button>
+<button onclick="bukaPopupKeu()">➕ Input Transaksi</button>
+
+<table id="tabelKeu"></table>
+
+<canvas id="chartKeu" style="margin-top:20px"></canvas>
+</div>
+  </div>
+
+</div>
+
+<script>
+
+
+const hijriMonths = [
+  "Muharram","Shafar","Rabiul Awal","Rabiul Akhir",
+  "Jumadil Awal","Jumadil Akhir","Rajab",
+  "Sya'ban","Ramadhan","Syawal","Dzulqa'dah","Dzulhijjah"
+]
+
+let hYear = moment().iYear()
+let hMonth = moment().iMonth()
+
+const picker = document.getElementById("hijriPicker")
+const inputHijri = document.getElementById("tglHijriInput")
+const tgl = document.getElementById("tgl")
+
+
+inputHijri.addEventListener("click", () => {
+  picker.style.display = "block"
+  renderHijriCalendar()
+})
+
+
+function renderHijriCalendar(){
+  picker.innerHTML = ""
+
+  let header = document.createElement("div")
+  header.className = "hijri-header"
+  header.innerHTML = `
+    <button onclick="prevHijri()">‹</button>
+    ${hijriMonths[hMonth]} ${hYear} H
+    <button onclick="nextHijri()">›</button>
+  `
+  picker.appendChild(header)
+
+  let grid = document.createElement("div")
+  grid.className = "hijri-grid"
+
+  let daysInMonth = moment(`${hYear}-${hMonth+1}-1`, "iYYYY-iM-iD").iDaysInMonth()
+
+  for(let d=1; d<=daysInMonth; d++){
+    let day = document.createElement("div")
+    day.className = "hijri-day"
+    day.innerText = d
+
+    day.onclick = () => pilihTanggal(d)
+    grid.appendChild(day)
+  }
+
+  picker.appendChild(grid)
+}
+function pilihTanggal(hari){
+  let m = moment(`${hYear}-${hMonth+1}-${hari}`, "iYYYY-iM-iD")
+
+  inputHijri.value = m.format("iDD iMMMM iYYYY") + " H"
+  tgl.value = m.format("YYYY-MM-DD")
+
+  picker.style.display = "none"
+}
+function prevHijri(){
+  hMonth--
+  if(hMonth < 0){
+    hMonth = 11
+    hYear--
+  }
+  renderHijriCalendar()
+}
+
+function nextHijri(){
+  hMonth++
+  if(hMonth > 11){
+    hMonth = 0
+    hYear++
+  }
+  renderHijriCalendar()
+}
+
+/* ================= NAV ================= */
+function show(id){
+ document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'))
+ document.getElementById(id).classList.add('active')
+}
+
+/* ================= ARTIKEL ================= */
+let artikelGrid=document.getElementById("artikelGrid")
+const artikel = [
+  {
+    judul: "Wisuda Hafidh Pondok Pesantren Hamalatul Qur’an Jogoroto Jombang",
+    ringkas: "Wisuda hafidh merupakan salah satu momen paling sakral dan bersejarah dalam dunia pendidikan tahfidz Al-Qur’an...",
+    isi: "Wisuda hafidh merupakan salah satu momen paling sakral dan bersejarah dalam dunia pendidikan tahfidz Al-Qur’an. Acara ini menjadi simbol keberhasilan santri dalam menghafal 30 juz Al-Qur’an sekaligus bukti kesungguhan lembaga pendidikan Islam dalam mencetak generasi Qur’ani. Pondok Pesantren Hamalatul Qur’an (PPHQ) Jogoroto, Jombang, sebagai salah satu pesantren tahfidz terkemuka di Jawa Timur, secara rutin menggelar wisuda hafidh bagi para santri yang telah menyelesaikan hafalan Al-Qur’an secara bil ghaib<br>Pondok Pesantren Hamalatul Qur’an terletak di Dusun Sumberbendo, Desa Jogoroto, Kecamatan Jogoroto, Kabupaten Jombang, Jawa Timur. Pesantren ini dikenal sebagai lembaga tahfidz yang memiliki metode percepatan hafalan Al-Qur’an dengan sistem pembiasaan (habituasi), di mana santri dibiasakan mengaji sejak dini hari hingga malam hari.</br>",
+    gambar: "img/IMG_3133.JPG"
+  },
+  {
+    judul: "Wisuda Tahfidz Al-Qur'an",
+    ringkas: "Wisuda santri yang telah menyelesaikan hafalan 30 juz",
+    isi: "Wisuda tahfidz merupakan momen sakral sebagai bentuk syukur atas capaian santri dalam menyelesaikan hafalan Al-Qur’an.",
+    gambar: "img/IMG_3247.JPG"
+  },
+  {
+    judul: "Kegiatan Harian Santri",
+    ringkas: "Rutinitas murojaah, tahajud, dan pembinaan akhlak",
+    isi: "Kegiatan harian santri dirancang untuk menjaga hafalan Al-Qur’an dan membentuk karakter islami.",
+    gambar: "img/IMG_3182.JPG"
+  },
+  {
+    judul: "Wisuda Tahfidz Al-Qur'an",
+    ringkas: "Wisuda santri yang telah menyelesaikan hafalan 30 juz",
+    isi: "Wisuda tahfidz merupakan momen sakral sebagai bentuk syukur atas capaian santri dalam menyelesaikan hafalan Al-Qur’an.",
+    gambar: "img/IMG_3173.JPG"
+  },
+  {
+    judul: "Wisuda Tahfidz Al-Qur'an",
+    ringkas: "Wisuda santri yang telah menyelesaikan hafalan 30 juz",
+    isi: "Wisuda tahfidz merupakan momen sakral sebagai bentuk syukur atas capaian santri dalam menyelesaikan hafalan Al-Qur’an.",
+    gambar: "img/IMG_3318.JPG"
+  },
+  {
+    judul: "Wisuda Tahfidz Al-Qur'an",
+    ringkas: "Wisuda santri yang telah menyelesaikan hafalan 30 juz",
+    isi: "Wisuda tahfidz merupakan momen sakral sebagai bentuk syukur atas capaian santri dalam menyelesaikan hafalan Al-Qur’an.",
+    gambar: "img/IMG_3401.JPG"
+  },
+  {
+    judul: "Wisuda Tahfidz Al-Qur'an",
+    ringkas: "Wisuda santri yang telah menyelesaikan hafalan 30 juz",
+    isi: "Wisuda tahfidz merupakan momen sakral sebagai bentuk syukur atas capaian santri dalam menyelesaikan hafalan Al-Qur’an.",
+    gambar: "img/IMG_3432.JPG"
+  },
+  {
+    judul: "Wisuda Tahfidz Al-Qur'an",
+    ringkas: "Wisuda santri yang telah menyelesaikan hafalan 30 juz",
+    isi: "Wisuda tahfidz merupakan momen sakral sebagai bentuk syukur atas capaian santri dalam menyelesaikan hafalan Al-Qur’an.",
+    gambar: "img/IMG_3409.JPG"
+  },
+  {
+    judul: "Wisuda Tahfidz Al-Qur'an",
+    ringkas: "Wisuda santri yang telah menyelesaikan hafalan 30 juz",
+    isi: "Wisuda tahfidz merupakan momen sakral sebagai bentuk syukur atas capaian santri dalam menyelesaikan hafalan Al-Qur’an.",
+    gambar: "img/IMG_3705.JPG"
+  },
+]
+
+artikel.forEach((a, i) => {
+  artikelGrid.innerHTML += `
+  <div class="card" onclick="bukaArtikel(${i})">
+    <img src="${a.gambar}">
+    <div>
+      <h4>${a.judul}</h4>
+      <p>${a.ringkas}</p>
+    </div>
+  </div>`
+})
+
+
+function bukaArtikel(i){
+ let a = artikel[i]
+ let w = window.open("")
+ w.document.write(`
+  <html>
+  <head>
+    <title>${a.judul}</title>
+    <style>
+      body{font-family:Segoe UI;padding:20px;line-height:1.8}
+      img{max-width:100%;border-radius:10px;margin-bottom:15px}
+    </style>
+  </head>
+  <body>
+    <h1>${a.judul}</h1>
+    <img src="${a.gambar}">
+    <p>${a.isi}</p>
+  </body>
+  </html>
+ `)
+}
+
+
+/* ================= PDF ================= */
+function exportTahfidzBulanan(){
+
+ const { jsPDF } = window.jspdf
+ let doc = new jsPDF()
+ let y = 20
+
+ // JUDUL
+ doc.setFontSize(14)
+ doc.text("REKAP TAHFIDZ BULANAN", 105, 10, {align:"center"})
+
+ function kelompokkanMingguan(records){
+  let hasil = {}
+
+  records.forEach(r=>{
+   if(!r.tgl) return
+   let tgl = new Date(r.tgl)
+   let minggu = Math.ceil(tgl.getDate() / 7)
+
+   if(!hasil[minggu]) hasil[minggu] = []
+   hasil[minggu].push(r)
+  })
+
+  return hasil
+ }
+
+ tahfidz.forEach((s, idx)=>{
+
+  // LABEL NAMA SANTRI
+  doc.setFontSize(11)
+  doc.setFont("helvetica", "normal")   // samakan font
+  doc.setFontSize(11)
+  doc.text((idx+1)+". "+s.nama+" ("+s.kelas+")", 14, y)
+  y += 4
+
+  let mingguData = kelompokkanMingguan(s.records)
+  let body = []
+  let totalSetoran = 0
+
+  Object.keys(mingguData).forEach(m=>{
+   mingguData[m].forEach(r=>{
+    let setoran = parseFloat(r.setoran) || 0
+    totalSetoran += setoran
+
+    body.push([
+     "Minggu ke-"+m,
+     moment(r.tgl).format("iDD iMMMM iYYYY") + " H",
+
+     setoran + " halaman"
+    ])
+   })
+  })
+
+  // BARIS TOTAL (MASUK TABEL)
+  body.push([
+   "TOTAL BULANAN",
+   "",
+   totalSetoran + " halaman"
+  ])
+
+  // TABEL
+  doc.autoTable({
+   head:[["Minggu","Tanggal","Setoran"]],
+   body: body,
+   startY: y,
+   theme:"grid",
+   styles:{fontSize:8},
+   headStyles:{fillColor:[0,128,0]},
+   bodyStyles:{},
+   didParseCell: function(data){
+     // BOLD BARIS TOTAL
+     if(data.row.index === body.length-1){
+       data.cell.styles.fontStyle = "bold"
+     }
+     if(data.row.index === body.length-1){
+      data.cell.styles.fontStyle = "bold"
+      data.cell.styles.fillColor = [200,255,200]
+    }
+   },
+   margin:{left:14}
+  })
+
+  y = doc.lastAutoTable.finalY + 10
+
+  // HALAMAN BARU
+  if(y > 260){
+   doc.addPage()
+   y = 20
+  }
+ })
+
+ doc.save("Rekap_Tahfidz_Bulanan.pdf")
+}
+
+function exportDatabase(){
+ const { jsPDF } = window.jspdf
+ let doc = new jsPDF()
+
+ 
+ doc.text("DATABASE SANTRI", 14, 10)
+
+ doc.autoTable({
+   html: "#tabelSantri",
+   startY: 15,
+   theme: "grid",
+   styles:{ fontSize:8 },
+   columnStyles:{
+     7:{ cellWidth:0 } // kolom Aksi
+   },
+   didParseCell(data){
+     if(data.cell.raw?.classList?.contains("noExport")){
+       data.cell.text = ""
+     }
+   }
+ })
+
+ doc.save("Database_Santri.pdf")
+}
+function exportKeuangan(){
+ const { jsPDF } = window.jspdf
+ let doc = new jsPDF()
+
+ doc.text("LAPORAN KEUANGAN", 14, 10)
+
+ doc.autoTable({
+   html: "#tabelKeu",
+   startY: 15,
+   theme: "grid",
+   styles:{ fontSize:8 },
+   didParseCell(data){
+     if(data.cell.raw?.classList?.contains("noExport")){
+       data.cell.text = ""
+     }
+   }
+ })
+
+ doc.save("Laporan_Keuangan.pdf")
+}
+
+
+
+
+
+/* ================= DATABASE ================= */
+let santri=JSON.parse(localStorage.getItem("santri"))||[]
+
+let modeEdit = false
+let indexEdit = null
+
+
+function simpanSantri(){
+
+ let data = {
+  nis: nis.value,
+  nik: nik.value,
+  kk: kk.value,
+  nama: nama.value,
+  ttl: ttl.value,
+  alamat: alamat.value,
+  ayah: ayah.value,
+  ibu: ibu.value,
+  hp: hp.value,
+  penyakit: penyakit.value
+ }
+
+ if(modeEdit){
+  santri[indexEdit] = data   // ✏️ EDIT
+ } else {
+  santri.push(data)          // ➕ TAMBAH
+ }
+
+ localStorage.setItem("santri", JSON.stringify(santri))
+ loadSantri()
+ isiDropdownSantri()
+ tutupPopupSantri()
+
+ modeEdit = false
+ indexEdit = null
+
+ nis.value=""
+ nik.value=""
+ kk.value=""
+ nama.value=""
+ ttl.value=""
+ alamat.value=""
+ ayah.value=""
+ ibu.value=""
+ hp.value=""
+ penyakit.value=""
+}
+
+
+function loadSantri(){
+
+ // 🔥 URUTKAN BERDASARKAN NIS (ANGKA)
+ santri.sort((a, b) => {
+   let nisA = Number(a.nis || 999999);
+   let nisB = Number(b.nis || 999999);
+   return nisA - nisB;
+ });
+
+ tabelSantri.innerHTML = `
+<tr>
+ <th>NIS</th>
+ <th>NIK</th>
+ <th>No. KK</th>
+ <th>Nama</th>
+ <th>Tempat Tanggal Lahir</th>
+ <th>Alamat</th>
+ <th>Nama Ayah</th>
+ <th>Nama Ibu</th>
+ <th>HP</th>
+ <th>Riwayat Penyakit</th>
+ <th class="noExport">Edit</th>
+ <th class="noExport">Aksi</th>
+</tr>`;
+
+ santri.forEach((s,i)=>{
+  tabelSantri.innerHTML+=`<tr>
+<td>${s.nis || "-"}</td>
+<td>${s.nik}</td>
+<td>${s.kk}</td>
+<td>${s.nama}</td>
+<td>${s.alamat}</td>
+<td>${s.ttl}</td>
+<td>${s.ayah}</td>
+<td>${s.ibu}</td>
+<td>${s.hp}</td>
+<td>${s.penyakit}</td>
+<td class="noExport">
+  <button onclick="editSantri(${i})">✏️ Edit</button>
+</td>
+<td class="noExport">
+  <button onclick="hapusSantri(${i})" class="btnHapus">🗑 Hapus</button>
+</td>
+</tr>`
+ })
+}
+
+loadSantri()
+function hapusSantri(index){
+ if(confirm("Yakin mau hapus data santri ini?")){
+  santri.splice(index,1)
+  localStorage.setItem("santri",JSON.stringify(santri))
+  loadSantri()
+ }
+}
+function editSantri(i){
+ let s = santri[i]
+
+ nis.value = s.nis
+ nik.value = s.nik
+ kk.value = s.kk
+ nama.value = s.nama
+ ttl.value = s.ttl
+ alamat.value = s.alamat
+ ayah.value = s.ayah
+ ibu.value = s.ibu
+ hp.value = s.hp
+ penyakit.value = s.penyakit
+
+ modeEdit = true
+ indexEdit = i
+
+ popupSantri.style.display = "flex"
+}
+
+function bukaPopupSantri(){
+  popupSantri.style.display = "flex"
+}
+
+function tutupPopupSantri(){
+  popupSantri.style.display = "none"
+}
+
+
+/* ================= TAHFIDZ ================= */
+let tahfidz=JSON.parse(localStorage.getItem("tahfidz"))||[]
+
+let editMode = false
+let editSantriIndex = null
+let editRecordIndex = null
+
+ function simpanTahfidz(){
+
+ let record = {
+  tgl: tgl.value,
+  setoran: Number(setoran.value)||0,
+  murojaah: Number(murojaah.value)||0
+ }
+
+ if(editMode){
+  tahfidz[editSantriIndex].records[editRecordIndex] = record
+
+  editMode = false
+  editSantriIndex = null
+  editRecordIndex = null
+
+ } else {
+
+  let nisDipilih = pilihSantri.value
+  let s = santri.find(x => x.nis == nisDipilih)
+  if(!s) return alert("Santri tidak ditemukan")
+
+  let index = tahfidz.findIndex(t => t.nis == s.nis)
+
+  if(index >= 0){
+   tahfidz[index].records.push(record)
+  } else {
+   tahfidz.push({
+    nis:s.nis,
+    nama:s.nama,
+    kelas:kelas.value,
+    hp:s.hp,
+    records:[record]
+   })
+  }
+ }
+
+ localStorage.setItem("tahfidz",JSON.stringify(tahfidz))
+ renderTahfidz()
+ tutupPopupTahfidz()
+}
+
+function renderTahfidz(){
+
+ tabelTahfidz.innerHTML = `
+ <tr>
+  <th>Nama</th>
+  <th>Kelas</th>
+  <th>Total Setoran</th>
+  <th class="noExport">Riwayat</th>
+  <th class="noExport">Kirim WA</th>
+  <th class="noExport">Hapus</th>
+ </tr>`
+
+ tahfidz.forEach((t,i)=>{
+
+  let total = t.records.reduce((a,b)=>a + b.setoran, 0)
+
+  tabelTahfidz.innerHTML += `
+  <tr>
+   <td>${t.nama}</td>
+   <td>${t.kelas}</td>
+   <td>${total}</td>
+
+   <td class="noExport">
+ <button class="btnRiwayat" onclick="bukaRiwayatTahfidz(${i})">📄 Riwayat</button>
+</td>
+
+<td class="noExport">
+ <button class="btnRiwayat" onclick="kirimWA(${i})">📲 Kirim</button>
+</td>
+
+<td class="noExport">
+ <button class="btnHapus" onclick="hapusTahfidz(${i})">🗑</button>
+</td>
+
+  </tr>`
+ })
+}
+
+
+function kirimWA(i){
+ let t = tahfidz[i]
+ let hp = t.hp
+
+ if(!hp) return alert("Nomor wali santri belum diisi!")
+
+ // format nomor
+ hp = hp.replace(/^0/,"62")
+
+ // BULAN & TAHUN HIJRI
+  let bulanHijri = moment()
+    .locale("en")
+    .format("iMMMM iYYYY")
+
+  let bulanSekarang = moment().iMonth()
+  let tahunSekarang = moment().iYear()
+
+  // FILTER DATA BULANAN (HIJRI)
+  let recordsBulanan = t.records.filter(r => {
+    let m = moment(r.tgl)
+    return m.iMonth() === bulanSekarang && m.iYear() === tahunSekarang
+  })
+
+  // TOTAL SETORAN BULANAN
+  let totalSetoran = recordsBulanan.reduce(
+    (a,b)=>a + (b.setoran || 0), 0
+  )
+
+  // TAHAP TAHFIDZ
+  let tahap = ""
+  let kelasUpper = (t.kelas || "").toUpperCase()
+
+  if(kelasUpper.startsWith("A6")){
+    tahap = "Munaqosah"
+  } else {
+    let terakhir = recordsBulanan.at(-1)
+    tahap = terakhir
+      ? `Murojaah ke ${terakhir.murojaah}`
+      : "Murojaah"
+  }
+
+  // TEMPLATE PESAN
+  let pesan = `
+Assalamu'alaikum Wr. Wb.
+
+Yth.
+Walisantri ${t.nama}
+NIS ${t.nis}.
+
+Dengan ini kami laporkan perkembangan tahfidz putra panjenengan pada bulan *${bulanHijri}*. Alhamdulillah pada bulan ini ananda ${t.nama} berada di tahap *${tahap}* dengan total perolehan *${totalSetoran} Juz*.
+
+Terus berikan motivasi agar ananda tetap semangat, istiqomah, dan dimudahkan oleh Allah SWT dalam proses menghafal Al-Qur'an.
+
+Jangan lupa infaq bulan ini untuk keperluan putra panjenengan di
+PP. Hamalatul Qur'an
+Asrama Dauroh Tasmi' Bandung Kencur
+melalui rekening asrama:
+*BRI (007401037686537)*
+A.N *NUR MUHAMMAD HASYIM*
+
+Konfirmasi infaq ke admin infaq:
+08568511483 (Kg. Hasyim)
+
+Atas perhatiannya kami ucapkan terima kasih.
+
+Wassalamu'alaikum Wr. Wb.
+`
+
+  let url = "https://wa.me/"+hp+"?text="+encodeURIComponent(pesan)
+  window.open(url,"_blank")
+}
+function kirimWA_Mingguan(i, j){
+
+ let t = tahfidz[i]
+ let r = t.records[j]
+ let hp = t.hp
+
+ if(!hp) return alert("Nomor wali santri belum ada!")
+
+ hp = hp.replace(/^0/,"62")
+
+ let tgl = new Date(r.tgl)
+ let minggu = Math.ceil(tgl.getDate() / 7)
+
+ let pesan = `
+Assalamu’alaikum Wr. Wb.
+
+Laporan Tahfidz Mingguan:
+Nama: ${t.nama}
+Kelas: ${t.kelas}
+Minggu ke-${minggu}
+Tanggal: ${r.tgl}
+Setoran: ${r.setoran} halaman
+Murojaah: ${r.murojaah}
+
+PP Hamalatul Qur’an
+`
+
+ let url = "https://wa.me/"+hp+"?text="+encodeURIComponent(pesan)
+ window.open(url,"_blank")
+}
+
+
+function hapusSetoran(i, j){
+ if(!confirm("Yakin mau hapus setoran ini?")) return
+
+ tahfidz[i].records.splice(j,1)
+ localStorage.setItem("tahfidz", JSON.stringify(tahfidz))
+
+ bukaPopup(i)      // refresh popup riwayat
+ renderTahfidz()   // refresh tabel utama
+}
+
+function isiDropdownSantri(){
+ pilihSantri.innerHTML = ""
+
+ santri.forEach((s,i)=>{
+  pilihSantri.innerHTML += `
+    <option value="${s.nis}">
+      ${s.nama} - ${s.nis}
+    </option>`
+ })
+}
+
+function bukaPopupTahfidz(){
+ isiDropdownSantri()
+ popupTahfidz.style.display = "flex"
+}
+
+
+function tutupPopupTahfidz(){
+ popupTahfidz.style.display = "none"
+}
+
+let indexTahfidzAktif = null;
+
+function bukaRiwayatTahfidz(i){
+  indexTahfidzAktif = i;
+
+  let t = tahfidz[i];
+  if(!t) return;
+
+  document.getElementById("judulRiwayatTahfidz").innerText =
+    "Riwayat Tahfidz - " + t.nama;
+
+  renderRiwayatTahfidz();
+
+  document.getElementById("popupRiwayatTahfidz").style.display = "flex";
+}
+
+function renderRiwayatTahfidz(){
+  let t = tahfidz[indexTahfidzAktif];
+  let html = "";
+
+  t.records
+    .sort((a,b)=>new Date(a.tgl)-new Date(b.tgl))
+    .forEach(r=>{
+      let minggu = Math.ceil(new Date(r.tgl).getDate() / 7);
+      html += `
+        <tr>
+          <td>Minggu ${minggu}</td>
+          <td>${moment(r.tgl).locale("en").format("iDD iMMMM iYYYY")} H</td>
+          <td>${r.setoran}</td>
+          <td>${r.murojaah}</td>
+        </tr>
+      `;
+    });
+
+  document.getElementById("tabelRiwayatTahfidz").innerHTML = html;
+}
+
+function tutupRiwayatTahfidz(){
+  document.getElementById("popupRiwayatTahfidz").style.display = "none";
+}
+
+
+/* ================= KEUANGAN ================= */
+
+let keu = JSON.parse(localStorage.getItem("keu")) || []
+let infaq = JSON.parse(localStorage.getItem("infaq")) || []
+let kas   = JSON.parse(localStorage.getItem("kas")) || []
+let lain  = JSON.parse(localStorage.getItem("lain")) || []
+let pembayaranLain = JSON.parse(localStorage.getItem("pembayaranLain")) || [];
+let riwayatPembayaran = JSON.parse(localStorage.getItem("pembayaranLain")) || [];
+
+
+function simpanKeuTambahan(){
+ localStorage.setItem("infaq", JSON.stringify(infaq))
+ localStorage.setItem("kas", JSON.stringify(kas))
+ localStorage.setItem("lain", JSON.stringify(lain))
+}
+
+
+let editKeuMode = false
+let editKeuIndex = null
+let chartInstance = null
+
+function kirimKeLaporanUtama(tgl, masuk, keluar, ket){
+ keu.push({
+  tgl,
+  masuk,
+  keluar,
+  ket
+ })
+
+ localStorage.setItem("keu", JSON.stringify(keu))
+
+ // refresh tabel & chart laporan utama
+ if(typeof renderKeu === "function"){
+  renderKeu()
+ }
+}
+function bukaPopupPembayaran(){
+  document.getElementById("popupPembayaran").style.display = "flex";
+}
+
+function tutupPopupPembayaran(){
+  document.getElementById("popupPembayaran").style.display = "none";
+  document.getElementById("namaPembayaran").value = "";
+}
+function renderPembayaranLain(){
+  let html = "";
+
+  if(pembayaranLain.length === 0){
+    html = `
+      <tr>
+        <td colspan="3">Belum ada pembayaran</td>
+      </tr>
+    `;
+  } else {
+    pembayaranLain.forEach((p, i) => {
+      html += `
+        <tr>
+          <td>${i + 1}</td>
+          <td>${p.nama}</td>
+          <td>
+            <button class="btnRiwayat"
+              onclick="bukaRiwayat(${i})">Riwayat</button></td>
+           <td><button class="btnHapus"
+              onclick="hapusPembayaran(${i})">🗑</button>
+          </td>
+        </tr>
+      `;
+    });
+  }
+
+  document.getElementById("listPembayaran").innerHTML = html;
+}
+
+
+
+let indexPembayaranAktif = null;
+
+function bukaRiwayat(index){
+  indexPembayaranAktif = index;
+
+  let p = pembayaranLain[index];
+  if(!p){
+    alert("Data pembayaran tidak ditemukan");
+    return;
+  }
+
+  document.getElementById("judulRiwayatPembayaran").innerText =
+    "Riwayat - " + p.nama;
+
+  renderRiwayat();
+
+  // ⬇️ INI YANG HILANG
+  document.getElementById("popupRiwayatPembayaran").style.display = "flex";
+}
+
+function tutupRiwayatPembayaran(){
+  document.getElementById("popupRiwayatPembayaran").style.display = "none";
+}
+
+
+function renderRiwayat(){
+  let p = pembayaranLain[indexPembayaranAktif];
+  let html = "";
+
+  p.riwayat.forEach((r, i) => {
+    html += `
+      <tr>
+        <td>${i + 1}</td>
+        <td>${r.santri}</td>
+        <td>
+          <input type="number"
+            value="${r.nominal}"
+            oninput="updateNominal(${i}, this.value)">
+        </td>
+        <td>
+          <input type="text"
+            value="${r.ket}"
+            oninput="updateKet(${i}, this.value)">
+        </td>
+      </tr>
+    `;
+  });
+
+  document.getElementById("tabelRiwayatPembayaran").innerHTML = html;
+}
+
+
+
+
+function updateNominal(i, val){
+  pembayaranLain[indexPembayaranAktif].riwayat[i].nominal = Number(val);
+  simpanRiwayat();
+}
+
+function updateKet(i, val){
+  pembayaranLain[indexPembayaranAktif].riwayat[i].ket = val;
+  simpanRiwayat();
+}
+
+function simpanRiwayat(){
+  localStorage.setItem(
+    "pembayaranLain",
+    JSON.stringify(pembayaranLain)
+  );
+}
+
+function tutupRiwayat(){
+  document.getElementById("popupRiwayat").style.display = "none";
+}
+
+
+
+function simpanPembayaran(){
+  let nama = document.getElementById("namaPembayaran").value.trim();
+  if(!nama) return alert("Nama pembayaran wajib diisi");
+
+  let pembayaranBaru = {
+    nama: nama,
+    riwayat: santri.map(s => ({
+      santri: s.nama,
+      nominal: 0,
+      ket: ""
+    }))
+  };
+
+  pembayaranLain.push(pembayaranBaru);
+
+  localStorage.setItem(
+    "pembayaranLain",
+    JSON.stringify(pembayaranLain)
+  );
+
+  renderPembayaranLain();
+  tutupPopupPembayaran();
+}
+
+
+
+/* ===== TUTUP POPUP ===== */
+function tutupPopupKeu(){
+ popupKeu.style.display = "none"
+}
+
+/* ===== SIMPAN (TAMBAH / EDIT) ===== */
+function simpanKeu(){
+
+ let data = {
+  tanggal: tanggal.value,
+  masuk: +masuk.value.replace(/\./g,"") || 0,
+  keluar: +keluar.value.replace(/\./g,"") || 0,
+  ket: ket.value
+ }
+
+ if(editKeuMode){
+  keu[editKeuIndex] = data
+  editKeuMode = false
+  editKeuIndex = null
+ } else {
+  keu.push(data)
+ }
+
+ localStorage.setItem("keu", JSON.stringify(keu))
+ renderKeu()
+ tutupPopupKeu()
+}
+function showKeu(id){
+ document.querySelectorAll(".keu-sub")
+  .forEach(e=>e.classList.remove("active"))
+ document.getElementById("keu-"+id).classList.add("active")
+}
+function renderInfaqKas(data,target,jenis){
+ let html = `
+ <button onclick="bukaIK('${jenis}')">+ Input ${jenis}</button>
+
+ <table>
+  <tr>
+   <th>Tanggal</th>
+   <th>Masuk</th>
+   <th>Keluar</th>
+   <th>Keterangan</th>
+   <th>Aksi</th>
+  </tr>`
+
+ data.forEach((d,i)=>{
+  html += `
+  <tr>
+   <td>${d.tgl}</td>
+   <td>${d.masuk}</td>
+   <td>${d.keluar}</td>
+   <td>${d.ket}</td>
+   <td><button onclick="hapusIK('${jenis}',${i})">❌</button></td>
+  </tr>`
+ })
+
+ html += "</table>"
+ document.getElementById(target).innerHTML = html
+}
+function bukaIK(jenis){
+ jenisIK = jenis
+
+ document.getElementById("judulIK").innerText =
+   "Input " + jenis.toUpperCase()
+
+ document.getElementById("ik_tgl").value =
+   new Date().toISOString().split("T")[0]
+
+ document.getElementById("ik_masuk").value = 0
+ document.getElementById("ik_keluar").value = 0
+ document.getElementById("ik_ket").value = ""
+
+ document.getElementById("popupIK").style.display = "flex"
+}
+function simpanIK(){
+ let tgl = ik_tgl.value
+ let masuk = Number(ik_masuk.value)
+ let keluar = Number(ik_keluar.value)
+ let ket = ik_ket.value
+
+ if(!tgl || (!masuk && !keluar)){
+  alert("Data belum lengkap")
+  return
+ }
+
+ let obj = {tgl, masuk, keluar, ket}
+
+ if(jenisIK=="infaq") infaq.push(obj)
+ if(jenisIK=="kas") kas.push(obj)
+
+ // 👉 otomatis ke laporan utama
+ kirimKeLaporanUtama(
+  tgl,
+  masuk,
+  keluar,
+  jenisIK.toUpperCase()+" - "+ket
+ )
+
+ simpanKeuTambahan()
+ initKeuTambahan()
+ tutupIK()
+}
+function tutupIK(){
+ document.getElementById("popupIK").style.display = "none"
+}
+
+
+ function hapusPembayaran(index){
+  if(!confirm("Yakin hapus pembayaran ini?")) return;
+
+  pembayaranLain.splice(index, 1);
+
+  localStorage.setItem(
+    "pembayaranLain",
+    JSON.stringify(pembayaranLain)
+  );
+
+  renderPembayaranLain();
+}
+
+
+function hapusIK(jenis,i){
+ if(jenis=="infaq") infaq.splice(i,1)
+ if(jenis=="kas") kas.splice(i,1)
+ simpanKeuTambahan()
+ initKeuTambahan()
+}
+function initKeuTambahan(){
+ renderInfaqKas(infaq,"keu-infaq","infaq")
+ renderInfaqKas(kas,"keu-kas","kas")
+}
+
+window.addEventListener("load",initKeuTambahan)
+
+
+
+/* ===== RENDER TABEL ===== */
+function renderKeu(){
+
+ keu = JSON.parse(localStorage.getItem("keu")) || []
+
+ // URUTKAN BERDASAR TANGGAL
+ keu.sort((a, b) => new Date(a.tanggal) - new Date(b.tanggal))
+
+ tabelKeu.innerHTML = `
+ <tr>
+  <th>Tanggal</th>
+  <th>Pemasukan</th>
+  <th>Pengeluaran</th>
+  <th>Saldo</th>
+  <th>Keterangan</th>
+  <th class="noExport">Kirim WA</th>
+  <th class="noExport">Edit</th>
+  <th class="noExport">Hapus</th>
+
+ </tr>`
+
+ let saldo = 0
+ let dataSaldo = []
+
+ keu.forEach((k, i) => {
+
+  saldo += (+k.masuk || 0) - (+k.keluar || 0)
+
+  tabelKeu.innerHTML += `
+  <tr>
+   <td>${k.tanggal}</td>
+   <td>${Number(k.masuk).toLocaleString("id-ID")}</td>
+   <td>${Number(k.keluar).toLocaleString("id-ID")}</td>
+   <td>${Number(saldo).toLocaleString("id-ID")}</td>
+   <td>${k.ket}</td>
+
+   <td class="noExport">
+ <button class="btnRiwayat" onclick="kirimKeuWA(${i})">Kirim WA</button>
+</td>
+
+<td class="noExport">
+ <button class="btnRiwayat" onclick="editKeu(${i})">✏️</button>
+</td>
+
+<td class="noExport">
+ <button class="btnHapus" onclick="hapusKeu(${i})">🗑</button>
+</td>
+
+  </tr>`
+
+  dataSaldo.push(saldo)
+ })
+
+ if(chartInstance) chartInstance.destroy()
+
+ if(dataSaldo.length > 0){
+  chartInstance = new Chart(chartKeu,{
+   type:"line",
+   data:{
+    labels:dataSaldo.map((_,i)=>i+1),
+    datasets:[{data:dataSaldo}]
+   }
+  })
+ }
+}
+
+
+/* ===== EDIT ===== */
+function editKeu(i){
+ let k = keu[i]
+
+ editKeuMode = true
+ editKeuIndex = i
+ judulKeu.innerText = "Edit Keuangan"
+
+ tanggal.value = k.tanggal
+ masuk.value = k.masuk
+ keluar.value = k.keluar
+ ket.value = k.ket
+
+ popupKeu.style.display = "flex"
+}
+function kirimKeuWA(i){
+ let k = keu[i]
+
+ // GANTI NOMOR PENGURUS / BUNYAI
+ let hp = "6287750305418"  
+
+ let pesan = `
+Assalamu’alaikum Wr. Wb.
+
+Laporan Keuangan Asrama:
+Tanggal: ${k.tanggal}
+Pemasukan: Rp ${Number(k.masuk).toLocaleString("id-ID")}
+Pengeluaran: Rp ${Number(k.keluar).toLocaleString("id-ID")}
+Keterangan: ${k.ket}
+
+Barakallahu fiikum.
+`
+
+ let url = "https://wa.me/"+hp+"?text="+encodeURIComponent(pesan)
+ window.open(url,"_blank")
+}
+
+/* ===== HAPUS ===== */
+function hapusKeu(i){
+ if(confirm("Yakin mau hapus transaksi ini?")){
+  keu.splice(i,1)
+  localStorage.setItem("keu", JSON.stringify(keu))
+  renderKeu()
+ }
+}
+
+/* ===== FORMAT RUPIAH ===== */
+function formatRupiah(input){
+ input.addEventListener("input", function(){
+  let angka = this.value.replace(/\D/g,"")
+  this.value = new Intl.NumberFormat("id-ID").format(angka)
+ })
+}
+
+ window.addEventListener("load", () => {
+  renderTahfidz();
+  renderPembayaranLain();
+});
+
+formatRupiah(masuk)
+formatRupiah(keluar)
+
+renderKeu()
+
+
+</script>
+
+</body>
+</html>
